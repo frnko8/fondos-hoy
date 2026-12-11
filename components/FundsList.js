@@ -4,9 +4,10 @@ import { FUNDS, STAGES } from '@/lib/funds';
 
 const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 const fmtDate = (d) => d.toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric' });
-const TYPES = [...new Set(FUNDS.map((f) => f.type))];
-const REGS = [...new Set(FUNDS.map((f) => f.reg))].sort();
-const ALL = FUNDS.map((f) => ({ ...f, date: f.d ? new Date(f.d[0], f.d[1] - 1, f.d[2]) : null }));
+const CHILE = FUNDS.filter((f) => f.type !== 'Internacional');
+const TYPES = [...new Set(CHILE.map((f) => f.type))];
+const REGS = [...new Set(CHILE.map((f) => f.reg))].sort();
+const ALL = CHILE.map((f) => ({ ...f, date: f.d ? new Date(f.d[0], f.d[1] - 1, f.d[2]) : null }));
 
 function readSaved() {
   try { return new Set(JSON.parse(localStorage.getItem('fh_saved') || '[]')); } catch { return new Set(); }
@@ -63,7 +64,7 @@ export default function FundsList({ onAsk }) {
     <section className="band" id="fondos">
       <div className="wrap">
         <h1>Fondos y becas para proyectos audiovisuales</h1>
-        <p className="lede">Fondos públicos chilenos y fondos internacionales abiertos a creadores de Chile, ordenados por su próxima fecha. Cada uno enlaza a sus bases oficiales.</p>
+        <p className="lede">Fondos y becas chilenos para creadores audiovisuales, ordenados por su próxima fecha. Cada uno enlaza a sus bases oficiales.</p>
         <p className="note" style={{ margin: '8px 0 0' }}>Información revisada el 10 de diciembre de 2026. Las fechas marcadas como aproximadas se estiman a partir de convocatorias anteriores; confírmalas siempre en el sitio oficial.</p>
 
         <div className="filters">
