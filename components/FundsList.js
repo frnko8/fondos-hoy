@@ -130,7 +130,7 @@ export default function FundsList({ onAsk }) {
                     </dl>
                     <div className="links">
                       {f.url
-                        ? <a className="btn" href={f.url} target="_blank" rel="noopener noreferrer">Ver bases o sitio oficial</a>
+                        ? <a className="btn" href={f.url}>Ver bases o sitio oficial</a>
                         : <span className="note" style={{ alignSelf: 'center' }}>Busca este fondo en el sitio de tu Gobierno Regional.</span>}
                       <button className="btn g" type="button" onClick={() => ask(f)}>Preguntar en el foro</button>
                     </div>
